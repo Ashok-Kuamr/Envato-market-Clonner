@@ -1,0 +1,978 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+    cursor: none;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    cursor: circular;
+}
+
+/* ENVATO BAR */
+.envato-bar {
+    height: 54px;
+    background: #2b2b2b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.envato-logo {
+    font-size: 16px;
+    color: #fff;
+}
+
+.envato-buy {
+    background: #7ac943;
+    color: #f4f4f4;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f4a261;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+.info-bar {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    padding: 0 60px;
+    background: rgba(0,0,0,0.85);
+}
+
+/* RIGHT SIDE GROUP */
+.info-right {
+    margin-left: auto;          
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+/* keep existing info-item styles */
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.appointment-btn {
+    margin-left: auto;
+    padding: 12px 26px;
+    background: transparent;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.appointment-btn:hover {
+    background: #f4a261;
+    color: #000;
+    border-color: #f4a261;
+    box-shadow: 0 0 12px rgba(244, 162, 97, 0.5);
+}
+
+.profile img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    margin-left: 20px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.profile img:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 12px rgba(244, 162, 97, 0.6);
+}
+
+
+/* NAVBAR */
+.main-nav {
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    background: rgba(0,0,0,0.8);
+}
+
+.main-nav a {
+    font-size: 14px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.main-nav a.active {
+    color: #f4a261;
+    border-bottom: 2px solid #f4a261;
+    padding-bottom: 6px;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: calc(100vh - 214px);
+
+    background: url("bg.png") center / cover no-repeat;
+
+    background-size: contain;
+    background-position: 210% center;
+    background-repeat: no-repeat;
+    background-size: 80% auto;
+    overflow: hidden;
+}
+
+
+#stars {
+    background: transparent;
+    pointer-events: none;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transform: translateY(-80px);
+    }
+
+.subtitle {
+    letter-spacing: 2px;
+    opacity: 0.7;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.3;
+    max-width: 720px;
+}
+
+.hero-btn {
+    margin-top: 30px;
+    padding: 14px 34px;
+    background: transparent;
+    border: 1px solid #666;
+    color: #fff;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+    background: #f4a261;
+    color: #000;
+    border-color: #f4a261;
+    box-shadow: 0 0 15px rgba(244, 162, 97, 0.6);
+    transform: translateY(-2px);
+}
+
+
+/* FACE OVERLAY */
+.face-overlay {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 40%;
+    height: 100%;
+    background: url("C:\Users\pc\OneDrive\Desktop\New clone\bg.png")
+        center/cover no-repeat;
+    opacity: 0.25;
+    z-index: 2;
+}
+
+
+/* CURSOR DOT */
+.custom-cursor {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: #f4a261;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* CURSOR RING */
+.cursor-ring {
+    position: fixed;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid #f4a261;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.15s ease, height 0.15s ease;
+}
+.cursor-ring.active {
+    width: 48px;
+    height: 48px;
+    transform: translate(-50%, -50%) scale(1.2);
+}
+
+
+/* HERO TEXT ANIMATION INITIAL STATE */
+/* INITIAL STATES */
+
+/* Subtitle & Button → from bottom */
+.hero-content .subtitle,
+.hero-content .hero-btn {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* Heading → from left */
+.hero-content h1 {
+    opacity: 0;
+    transform: translateX(-80px);
+}
+
+
+.hero-animate {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    transition: all 0.9s ease-out;
+}
+
+.hero-content .subtitle {
+    transition-delay: 0.1s;
+}
+
+.hero-content h1 {
+    transition-delay: 0.5s;
+}
+
+.hero-content .hero-btn {
+    transition-delay: 0.8s;
+}
+
+
+@media (max-width: 768px) {
+
+    /* ENVATO BAR */
+    .envato-bar {
+        padding: 0 15px;
+        height: auto;
+    }
+
+    /* INFO BAR */
+    .info-bar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .info-right {
+        margin-left: 0;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .appointment-btn {
+        margin-left: 0;
+    }
+
+    /* NAVBAR */
+    .main-nav {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    /* HERO */
+    .hero {
+        height: auto;
+        min-height: calc(100vh - 214px);
+        background-position: center;
+        background-size: cover;
+    }
+
+    .hero-content {
+        transform: translateY(0);
+        padding: 0 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+        line-height: 1.4;
+    }
+
+    /* HIDE FACE OVERLAY ON SMALL SCREENS */
+    .face-overlay {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo-area {
+        font-size: 18px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero-btn {
+        padding: 12px 26px;
+    }
+}
+
+
+/* ===== SCROLL REVEAL BASE ===== */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(80px);
+    transition: all 1s ease-out;
+}
+
+.reveal-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* Section */
+.what-we-do {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #111 0%, #000 60%);
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+}
+
+/* Layout */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+/* Illustration */
+.illustration {
+    position: relative;
+    width: 45%;
+    height: 450px;
+}
+
+/* Orbits */
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+}
+
+.orbit-1 {
+    width: 350px;
+    height: 350px;
+    top: 50px;
+    left: 40px;
+}
+
+.orbit-2 {
+    width: 420px;
+    height: 420px;
+    top: 10px;
+    left: 0;
+    transform: rotate(25deg);
+}
+
+/* Planets */
+.planet {
+    position: absolute;
+    background: radial-gradient(circle, #fff, #999);
+    border-radius: 50%;
+}
+
+.p1 {
+    width: 20px;
+    height: 20px;
+    top: 30px;
+    left: 150px;
+}
+
+.p2 {
+    width: 28px;
+    height: 28px;
+    bottom: 80px;
+    left: 80px;
+}
+
+.p3 {
+    width: 14px;
+    height: 14px;
+    top: 180px;
+    right: 60px;
+}
+
+/* Triangle */
+.triangle {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 200px;
+    height: 200px;
+    background-color: #050505;
+}
+
+.triangle span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(44, 38, 38, 0.8);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+/* Content */
+.content {
+    width: 45%;
+}
+
+.tag {
+    color: #ff9f43;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.content h1 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.content p {
+    color: #bbb;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #fb9b00;
+    color: #000;
+}
+
+/* Center container */
+.orbit-wrapper {
+    width: 450px;
+    height: 230px;
+    margin: 100px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Floating animation */
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Rotating image */
+.orbit-image {
+    width: 100%;
+    animation: rotate 40s linear infinite;
+}
+
+/* Rotation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+
+
+/* SECTION */
+.zodiac {
+    padding: 120px 0;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.05), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.04), transparent 40%),
+        #000;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 60px;
+}
+
+/* LEFT CONTENT */
+.zodiac-content {
+    max-width: 700px;
+    margin-left: 100px; 
+    text-align: 20px;
+    position: 20px;
+}   
+
+.zodiac-content .tag {
+    color: #ff9f43;
+    font-size: 20px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: auto;
+}
+
+.zodiac-content h2 {
+    font-size: 56px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.zodiac-content p {
+    font-size: 16px;
+    color: #cfcfcf;
+    line-height: 1.7;
+}
+
+/* GRID */
+.zodiac-grid {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 100px 90px;
+}
+
+
+/* ITEM */
+.zodiac-item {
+    text-align: center;
+}
+
+.zodiac-item .icon {
+    width: 190px;
+    height: 190px;
+    margin: auto;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 46px;
+    margin-bottom: 22px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+
+.zodiac-item h4 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.zodiac-item span {
+    font-size: 14px;
+    color: #bfbfbf;
+}
+
+.zodiac-item .icon::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 50%;
+    filter: blur(8px);
+    z-index: -1;
+}
+
+.zodiac-item:hover .icon {
+    background: #b97a3d;
+    color: #fff;
+    transform: translateY(-6px);
+}
+
+.zodiac-item:hover h4 {
+    color: #ffb76b;
+}
+
+@media (max-width: 1024px) {
+    .zodiac-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .zodiac-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .zodiac-content h2 {
+        font-size: 36px;
+    }
+}
+
+
+
+
+/* Services */
+.services {
+min-height: 100vh;
+padding: 100px 40px 120px;
+background:
+radial-gradient(circle at top left, rgba(255,255,255,0.05), transparent 40%),
+radial-gradient(circle at bottom right, rgba(255,255,255,0.04), transparent 40%),
+#050505;
+position: relative;
+overflow: hidden;
+}
+
+.services-header .tag{
+     color: #ff9f43;
+    font-size: 20px;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 18px;
+    padding: auto;
+}
+
+
+.services::before {
+content: "";
+position: absolute;
+inset: 0;
+background: url("images/bg-symbol.png") center/contain no-repeat;
+opacity: 0.08;
+pointer-events: none;
+}
+
+
+.services-header {
+text-align: center;
+max-width: 900px;
+margin: 0 auto 80px;
+position: relative;
+z-index: 1;
+}
+
+
+.services-header h1 {
+font-size: 48px;
+font-weight: 600;
+margin-bottom: 20px;
+}
+
+
+.services-header p {
+font-size: 16px;
+line-height: 2.0;
+color: rgba(255,255,255,0.7);
+}
+
+
+.services-cards {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 50px;
+max-width: 1200px;
+margin: 0 auto;
+position: relative;
+z-index: 1;
+}
+
+
+
+
+.service-card {
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(10px);
+border-radius: 14px;
+padding: 40px 30px 50px;
+text-align: center;
+transition: all 0.4s ease;
+}
+
+/* .service-card:hover img {
+    background: #555;
+    color: #823e3e;
+    transform: scale(1.1);
+}
+*/
+
+.service-card.light {
+background: rgba(255,255,255,0.9);
+color: #000;
+}
+
+
+.service-card.dark {
+background: rgba(255,255,255,0.12);
+}
+
+
+.service-card:hover {
+transform: translateY(-10px);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 30px;
+    color: #b7b5b2;
+    text-decoration: none;
+    transition: 0.3s;
+    gap: 60px;
+    background-color: #b97a3d;
+}
+
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.container {
+    width: 100%;
+}
+
+@media (max-width: 1200px) {
+
+    .info-right {
+        gap: 40px;
+    }
+
+    .main-nav {
+        gap: 40px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .content h1 {
+        font-size: 42px;
+    }
+
+    .zodiac-grid {
+        gap: 60px 50px;
+    }
+
+    .services-cards {
+        gap: 30px;
+    }
+}
+
+
+@media (max-width: 992px) {
+
+    /* INFO BAR */
+    .info-bar {
+        flex-direction: column;
+        gap: 20px;
+        height: auto;
+        padding: 30px;
+    }
+
+    .info-right {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    /* HERO */
+    .hero {
+        background-position: center;
+        background-size: cover;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    /* WHAT WE DO */
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .illustration,
+    .content {
+        width: 100%;
+    }
+
+    .illustration {
+        height: 350px;
+    }
+
+    /* ZODIAC */
+    .zodiac-content {
+        margin-left: 0;
+        text-align: center;
+        max-width: 100%;
+    }
+
+    .zodiac-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 50px;
+    }
+
+    /* SERVICES */
+    .services-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+
+    .main-nav {
+        gap: 25px;
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .what-we-do .illustration {
+        height: 280px;
+    }
+
+    .zodiac-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .services-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    /* NAVBAR */
+    .main-nav {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* HERO */
+    .hero-content {
+        padding: 0 20px;
+        transform: none;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    /* ZODIAC */
+    .zodiac-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .zodiac-item .icon {
+        width: 140px;
+        height: 140px;
+    }
+
+    /* SERVICES */
+    .services {
+        padding: 80px 20px;
+    }
+
+    .services-header h1 {
+        font-size: 34px;
+    }
+
+    .services-header p {
+        font-size: 14px;
+    }
+
+    .services-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo-area {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+
+    .hero-btn {
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+
+    .content h1 {
+        font-size: 28px;
+    }
+
+    .zodiac-content h2 {
+        font-size: 28px;
+    }
+
+    .zodiac-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        padding: 30px 20px;
+    }
+}
